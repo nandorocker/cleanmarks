@@ -1,10 +1,12 @@
 {
   "name": "cleanmarks",
-  "version": "1.0.0-beta.1",
+  "version": "1.0.0-beta.2",
   "license": "MIT",
   "private": true,
   "type": "module",
-  "engines": { "node": "^22.12.0 || ^24.0.0 || >=26.0.0" },
+  "engines": {
+    "node": "^22.12.0 || ^24.0.0 || >=26.0.0"
+  },
   "scripts": {
     "dev:chrome": "vite build --watch --mode chrome",
     "dev:firefox": "vite build --watch --mode firefox",

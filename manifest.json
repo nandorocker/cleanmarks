@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Cleanmarks",
-  "version": "0.99.1",
+  "version": "0.99.2",
   "description": "A fresh start for your bookmarks. Find broken links and clear the clutter.",
   "browser_specific_settings": {
     "gecko": {

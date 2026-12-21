@@ -9,7 +9,8 @@ Browser extension (Chrome + Firefox, Vite + TypeScript) that finds dead bookmark
 ## Releasing
 - Version lives in `package.json`. Firefox uses the numeric `manifest.json` version, Chrome gets `version_name` from `manifest.chrome.json`.
 - Pushing a `v*` tag runs `.github/workflows/release.yml`, which tests, packages and publishes a GitHub release. Tags containing `-` are pre-releases.
-- Edit the release notes afterwards with the install steps (see v1.0.0-beta.1).
+- Release notes come from `.github/release-notes.md` (install steps, `VERSION` is substituted).
+- Bump both `package.json` (via `npm version --no-git-tag-version`) and the numeric `version` in `manifest.json`; update `tests/version.test.ts` and `tests/sidebar/workflow.test.ts`.
 
 ## Product site
 - The landing page lives in a separate repo: `~/code/apps` (github.com/nandorocker/apps), published at https://apps.nan.do/cleanmarks/. In T3 it's the "apps.nan.do" project.

@@ -23,4 +23,6 @@ jobs:
         run: |
           flags=""
           case "$GITHUB_REF_NAME" in *-*) flags="--prerelease" ;; esac
-          gh release create "$GITHUB_REF_NAME" dist/cleanmarks-*.zip $flags --generate-notes --title "$GITHUB_REF_NAME"
+          version=$(node -p "require('./package.json').version")
+          sed "s/VERSION/$version/g" .github/release-notes.md > "$RUNNER_TEMP/notes.md"
+          gh release create "$GITHUB_REF_NAME" dist/cleanmarks-*.zip $flags --notes-file "$RUNNER_TEMP/notes.md" --title "$GITHUB_REF_NAME"
