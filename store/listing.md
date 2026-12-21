@@ -75,6 +75,8 @@ The code is bundled with Vite (TypeScript source). The source archive is attache
 2. `npm ci`
 3. `npm run build:firefox`. Output is in `dist/firefox`, unminified.
 
+`web-ext lint` reports 0 errors and 2 `UNSAFE_VAR_ASSIGNMENT` warnings for `innerHTML` in the sidebar (`src/sidebar/ui.ts`, `motion.ts`). The markup is a static template, and every interpolated bookmark value (title, URL, folder, ids) goes through an HTML-escape function first.
+
 To try it: add a few bookmarks (include a dead one such as `https://example.com/this-page-does-not-exist`), open the Cleanmarks sidebar (View > Sidebar > Cleanmarks, or the toolbar button) and start a scan. `webextension-polyfill` is bundled unmodified (MPL-2.0).
 
 ## Screenshots and promo images
