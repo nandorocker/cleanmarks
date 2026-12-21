@@ -1,0 +1,3 @@
+:root { --ink:#2e3041; --teal:#365c5d; --lavender:#9fa0ff; --mint:#d5e8e6; --cream:#fff3e3; --coral:#ff7171; }
+* { box-sizing: border-box; margin: 0; }
+body { font-family: 'Nunito Sans', system-ui, sans-serif; color: var(--ink); overflow: hidden; }

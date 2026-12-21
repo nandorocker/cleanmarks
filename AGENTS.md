@@ -17,3 +17,9 @@ Browser extension (Chrome + Firefox, Vite + TypeScript) that finds dead bookmark
 - Download buttons are set per browser in `site.config.json` (`null` = disabled). After each release, update the URLs there.
 - The site's screenshot and icon are copied from this repo (see its README for the pinned commit). Refresh them when the UI changes.
 - Check `git status` in `~/code/apps` first: it may hold someone's uncommitted work. Use a `git worktree` off `origin/main` instead of committing over it.
+
+## Store submissions
+- Paste-ready copy, permission justifications and reviewer notes: `store/listing.md`. Images: `store/assets/` (regenerate with `bash store/render.sh`).
+- Privacy policy: https://apps.nan.do/cleanmarks/privacy/ (source in the apps repo, `templates/privacy.mjs`). Update it if network or storage behavior changes.
+- Firefox add-on ID is `cleanmarks@nan.do` (permanent). `npm run package` also writes a source zip for AMO review.
+- After a store approves a listing, put its URL in the apps repo `site.config.json`.
