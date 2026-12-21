@@ -9,6 +9,7 @@
     "dev:firefox": "vite build --watch --mode firefox",
     "build:chrome": "vite build --mode chrome",
     "build:firefox": "vite build --mode firefox",
+    "package": "bash scripts/package.sh",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "test:watch": "vitest"
