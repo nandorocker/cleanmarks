@@ -10,6 +10,7 @@ Browser extension (Chrome + Firefox, Vite + TypeScript) that finds dead bookmark
 - Version lives in `package.json`. Firefox uses the numeric `manifest.json` version, Chrome gets `version_name` from `manifest.chrome.json`.
 - Pushing a `v*` tag runs `.github/workflows/release.yml`, which tests, packages and publishes a GitHub release. Tags containing `-` are pre-releases.
 - Release notes come from `.github/release-notes.md` (install steps, `VERSION` is substituted).
+- Firefox: the signed `.xpi` comes from AMO (unlisted) after submitting `dist/cleanmarks-firefox-*.zip` plus the source zip. Download it from the add-on's Developer Hub versions page and `gh release upload` it as `cleanmarks-firefox-<version>.xpi`; the site's Firefox button links to it.
 - Bump both `package.json` (via `npm version --no-git-tag-version`) and the numeric `version` in `manifest.json`; update `tests/version.test.ts` and `tests/sidebar/workflow.test.ts`.
 
 ## Product site
