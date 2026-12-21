@@ -47,7 +47,7 @@ Cleanmarks has one purpose: finding bookmarks whose pages no longer work and hel
 
 **storage**: Saves the user's settings and a short-lived cache (up to 7 days) of scan results in `storage.local`, so repeat scans are faster. Nothing is synced or sent anywhere.
 
-**host permissions (`<all_urls>`)**: Bookmarks can point to any website, so the extension must request each bookmarked URL (a HEAD request, falling back to GET) to see if it still responds and where it redirects. Requests omit cookies and credentials, are rate-limited per domain, and their bodies are not downloaded. Responses are used only to classify the link and are not stored or transmitted. There is no narrower host pattern that would work, because the set of hosts is whatever the user has bookmarked.
+**host permissions (`<all_urls>`)**: Bookmarks can point to any website, so the extension must request each bookmarked URL (a HEAD request, falling back to GET) to see if it still responds and where it redirects. Requests omit cookies and credentials, are rate-limited per domain, and page bodies are not downloaded. Only the resulting status and redirect target are kept, in local extension storage for up to 7 days, and nothing is transmitted to the developer or any third party. There is no narrower host pattern that would work, because the set of hosts is whatever the user has bookmarked.
 
 **sidePanel** (Chrome): Shows the Cleanmarks interface in the browser side panel. Firefox uses `sidebar_action`, which needs no permission.
 
