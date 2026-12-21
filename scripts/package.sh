@@ -13,4 +13,7 @@ for target in chrome firefox; do
   (cd "dist/$target" && zip -qr "../cleanmarks-$target-$version.zip" .)
 done
 
+# Source archive for Firefox (AMO) review of bundled code.
+git archive --format=zip --prefix=cleanmarks/ -o "dist/cleanmarks-source-$version.zip" HEAD
+
 ls -1 dist/cleanmarks-*.zip

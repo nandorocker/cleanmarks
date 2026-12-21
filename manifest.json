@@ -3,6 +3,13 @@
   "name": "Cleanmarks",
   "version": "0.99.1",
   "description": "A fresh start for your bookmarks. Find broken links and clear the clutter.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "cleanmarks@nan.do",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": { "required": ["none"] }
+    }
+  },
   "permissions": ["bookmarks", "storage"],
   "host_permissions": ["<all_urls>"],
   "background": {

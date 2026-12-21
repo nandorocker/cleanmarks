@@ -15,3 +15,10 @@ it('uses the beta label publicly and a store-compatible numeric version below st
   expect(Number(base.version.split('.')[1])).toBeGreaterThan(1)
   expect(Number(base.version.split('.')[0])).toBeLessThan(1)
 })
+
+it('declares a stable Firefox add-on ID and data collection, and keeps them out of the Chrome build', () => {
+  const base = JSON.parse(readFileSync('manifest.json', 'utf8'))
+  expect(base.browser_specific_settings.gecko.id).toBe('cleanmarks@nan.do')
+  expect(base.browser_specific_settings.gecko.data_collection_permissions.required).toEqual(['none'])
+  expect(readFileSync('vite.config.ts', 'utf8')).toContain('delete merged.browser_specific_settings')
+})

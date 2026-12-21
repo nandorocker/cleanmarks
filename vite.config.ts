@@ -21,6 +21,8 @@ function manifestPlugin(isChrome: boolean): Plugin {
         }
         // Chrome doesn't use sidebar_action
         delete merged.sidebar_action
+        // Firefox-only key; Chrome warns about unrecognized manifest keys.
+        delete merged.browser_specific_settings
         writeFileSync(`${outDir}/manifest.json`, JSON.stringify(merged, null, 2))
       } else {
         // Firefox MV3 uses background.scripts instead of background.service_worker
